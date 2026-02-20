@@ -1,0 +1,20 @@
+# Conflict Resolution Map
+# Used by merge_monthly.py to resolve remaining conflicts after .gitattributes drivers run.
+# Format: <path-prefix> = <ours|theirs|manual>
+# Rules are matched top-down by prefix. First match wins.
+# 'ours'   = keep feature branch version (git checkout --ours)
+# 'theirs' = take incoming version from main (git checkout --theirs)
+# 'manual' = open in VS Code for human resolution
+
+# In-house configs — always keep our version
+config/production.env           = ours
+config/feature-flags.json       = ours
+src/inhouse/                    = ours
+
+# Upstream-generated files — always take main's version
+package-lock.json               = theirs
+CHANGELOG.md                    = theirs
+
+# Source code — must be resolved manually
+src/app/                        = manual
+src/lib/                        = manual

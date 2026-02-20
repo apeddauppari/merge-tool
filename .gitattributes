@@ -1,0 +1,15 @@
+# --- Always keep feature branch version (our in-house changes) ---
+config/production.env        merge=ours-driver
+config/local.settings.json   merge=ours-driver
+src/customizations/**        merge=ours-driver
+
+# --- Always take incoming version from main (upstream files) ---
+package-lock.json            merge=theirs-driver
+yarn.lock                    merge=theirs-driver
+vendor/**                    merge=theirs-driver
+
+# --- Binary files: no merge possible ---
+*.db          merge=binary
+*.png         merge=binary
+*.jpg         merge=binary
+*.pdf         merge=binary

@@ -1,0 +1,50 @@
+{
+  "name": "merge-tool",
+  "displayName": "Merge Tool",
+  "description": "Monthly branch merge automation as a Copilot Chat participant",
+  "version": "1.0.0",
+  "publisher": "merge-tool",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": ["AI", "Other"],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "chatParticipants": [
+      {
+        "id": "merge-tool.merge-tool",
+        "name": "merge-tool",
+        "fullName": "Merge Tool",
+        "description": "Run and monitor monthly branch merges",
+        "isSticky": true,
+        "commands": [
+          {
+            "name": "run",
+            "description": "Start the monthly merge. Usage: /run [feature-branch] [origin/main]"
+          },
+          {
+            "name": "abort",
+            "description": "Abort the running merge and restore from backup"
+          },
+          {
+            "name": "status",
+            "description": "Show current merge state and unresolved files"
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.100.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.0.0"
+  }
+}

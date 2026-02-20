@@ -1,0 +1,14 @@
+#!/bin/sh
+# pre-merge-commit hook
+# Blocks any git commit if unresolved conflict markers remain.
+# Activate for a repo with: git config core.hooksPath ./merge-tool/hooks
+
+unresolved=$(git diff --name-only --diff-filter=U 2>/dev/null)
+if [ -n "$unresolved" ]; then
+  echo ""
+  echo "ERROR: Unresolved conflicts remain. Resolve these files before committing:"
+  echo "$unresolved" | sed 's/^/  - /'
+  echo ""
+  echo "Run '@merge-tool /status' in Copilot Chat for details."
+  exit 1
+fi
